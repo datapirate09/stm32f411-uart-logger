@@ -105,15 +105,6 @@ This is a first working version, and it has these known gaps:
 - **Fixed to 16 MHz HSI.** No clock tree setup is included.
 - Messages sent while the buffer is full wait rather than being dropped, and there is no drop counter.
 
-## Roadmap
-
-- [ ] PRIMASK critical section around push-and-kick
-- [ ] Optional non-blocking mode that drops messages when full and counts the drops
-- [ ] Guard or chunking for messages larger than the buffer
-- [ ] Ring buffer state in a struct, so it can be reused (second USART, RX)
-- [ ] Log levels and timestamps (DWT cycle counter)
-- [ ] DMA transmit (DMA1 Stream 6, Channel 4 for USART2_TX)
-- [ ] RX with the IDLE line interrupt for a simple command console
 
 ## References
 
