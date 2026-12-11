@@ -28,17 +28,23 @@ typedef enum {
 	BAUD_RATE_115200 = 115200,
 } usart_baud_rate_t;
 
-struct usart_logger_config {
+struct usart_config {
 	usart_word_size_t word_size;
 	usart_stop_bits_t stop_bits;
 	usart_baud_rate_t baud_rate;
 };
 
+struct usart_instance_info {
+	uint8_t* tx_buf;
+	uint16_t tx_len;
+	uint16_t tx_index;
+};
+
 void usart_init(usart_instance_t instance);
-USART_TypeDef* usart_get_handle(usart_instance_t);
-void usart_set_config(struct usart_logger_config *logger_config, USART_TypeDef* instance);
-void usart_transmit_data_blocking(USART_TypeDef* instance, uint8_t *buffer, uint16_t buffer_size);
-void usart_transmit_data_non_blocking(USART_TypeDef* instance, uint8_t *buffer, uint16_t buffer_size);
+USART_TypeDef* usart_get_handle(usart_instance_t instance);
+void usart_set_config(struct usart_config *config, USART_TypeDef* instance);
+void usart_transmit_data_blocking(USART_TypeDef* instance, usart_instance_t instance_num, uint8_t *buffer, uint16_t buffer_size);
+void usart_transmit_data_non_blocking(USART_TypeDef* instance, usart_instance_t instance_num, uint8_t *buffer, uint16_t buffer_size);
 void usart_logger_transmit_data(USART_TypeDef* instance);
 
 #endif /* USART_H_ */
