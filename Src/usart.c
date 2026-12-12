@@ -2,6 +2,7 @@
 #include "ring_buffer.h"
 
 static struct usart_instance_info all_instance_info[2]; // 2 instances
+static void (*all_instances_callbacks[2])(void);
 
 USART_TypeDef* usart_get_handle(usart_instance_t instance) {
 	switch(instance) {
@@ -56,6 +57,10 @@ void usart_set_config(struct usart_config *config, USART_TypeDef* instance) {
 	instance->BRR = (mantissa << 4) | fraction;
 }
 
+void usart_register_callback(usart_instance_t instance, usart_callback_t application_callback) {
+	all_instances_callbacks[instance] = application_callback;
+}
+
 void usart_transmit_data_blocking(USART_TypeDef* instance, usart_instance_t instance_num, uint8_t *buffer, uint16_t buffer_size) {
 	all_instance_info[instance_num].tx_buf = buffer;
 	all_instance_info[instance_num].tx_index = 0;
@@ -102,6 +107,10 @@ void USART1_IRQHandler(void) {
 	if ((USART1->SR & USART_SR_TC) && (USART1->CR1 & USART_CR1_TCIE)) {
 		USART1->CR1 &= ~(USART_CR1_TCIE);
 		USART1->CR1 &= ~(USART_CR1_TE);
+		if (all_instances_callbacks[0] != NULL)
+		{
+		    all_instances_callbacks[0]();
+		}
 	}
 }
 
@@ -120,5 +129,9 @@ void USART2_IRQHandler(void) {
 	if ((USART2->SR & USART_SR_TC) && (USART2->CR1 & USART_CR1_TCIE)) {
 		USART2->CR1 &= ~(USART_CR1_TCIE);
 		USART2->CR1 &= ~(USART_CR1_TE);
+		if (all_instances_callbacks[1] != NULL)
+		{
+		    all_instances_callbacks[1]();
+		}
 	}
 }

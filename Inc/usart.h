@@ -6,6 +6,8 @@
 
 #define USART_CLOCK 16000000
 
+typedef void (*usart_callback_t)(void);
+
 typedef enum {
 	USART_INSTANCE_1 = 0,
 	USART_INSTANCE_2 = 1,
@@ -24,6 +26,7 @@ typedef enum {
 } usart_stop_bits_t;
 
 typedef enum {
+	BAUD_RATE_300 = 300,
 	BAUD_RATE_9600 = 9600,
 	BAUD_RATE_115200 = 115200,
 } usart_baud_rate_t;
@@ -43,6 +46,7 @@ struct usart_instance_info {
 void usart_init(usart_instance_t instance);
 USART_TypeDef* usart_get_handle(usart_instance_t instance);
 void usart_set_config(struct usart_config *config, USART_TypeDef* instance);
+void usart_register_callback(usart_instance_t instance, usart_callback_t application_callback);
 void usart_transmit_data_blocking(USART_TypeDef* instance, usart_instance_t instance_num, uint8_t *buffer, uint16_t buffer_size);
 void usart_transmit_data_non_blocking(USART_TypeDef* instance, usart_instance_t instance_num, uint8_t *buffer, uint16_t buffer_size);
 void usart_logger_transmit_data(USART_TypeDef* instance);
